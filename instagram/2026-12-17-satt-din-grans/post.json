@@ -1,0 +1,46 @@
+{
+  "caption": "Du vet var gränsen går och backar ändå när det gäller.\n\nSätt din gräns: tre veckor i januari.\n\nVi börjar med en session på 60 minuter. Du väljer en gräns du vill kunna hålla, och vi märker vad som händer i kroppen när du försöker. Sen övar du i ditt eget liv.\n\nJag checkar in två gånger i veckan på WhatsApp. Under tiden kan du när som helst skriva eller skicka röstmeddelanden när det skaver. Efter tre veckor ses vi i 30 minuter för att se hur det gått och vad du vill utforska efteråt.\n\nOnline eller på plats i Malmö. 1 900 kr. 5 platser, och du anmäler dig senast 31 december.\n\nSkriv GRÄNS till mig i DM, så berättar jag mer. Även om du inte vet vilken gräns det gäller än.",
+  "slides": [
+    {
+      "layout": "cover",
+      "subtitle": "Du vet var gränsen går och backar ändå när det gäller.",
+      "title": "Sätt din <em class=\"g\">gräns</em>"
+    },
+    {
+      "body": [
+        "Vi börjar med en session på 60 minuter.",
+        "Du väljer en gräns du vill kunna hålla, och vi märker vad som händer <strong>i kroppen</strong> när du försöker.",
+        "Sen övar du i ditt eget liv."
+      ],
+      "kicker": "Erbjudande",
+      "layout": "text",
+      "title": "Tre veckor i <em class=\"g\">januari</em>"
+    },
+    {
+      "body": [
+        "Jag checkar in två gånger i veckan på <strong>WhatsApp</strong>.",
+        "Under tiden kan du när som helst skriva eller skicka röstmeddelanden när det skaver."
+      ],
+      "layout": "text"
+    },
+    {
+      "body": [
+        "Efter tre veckor ses vi i 30 minuter för att se hur det gått och vad du vill utforska efteråt."
+      ],
+      "layout": "text"
+    },
+    {
+      "body": [
+        "Online eller på plats i Malmö.",
+        "<strong>1 900 kr.</strong>",
+        "5 platser, och du anmäler dig senast 31 december."
+      ],
+      "layout": "text"
+    },
+    {
+      "action": "Så berättar jag mer. Även om du inte vet vilken gräns det gäller än.",
+      "layout": "cta",
+      "title": "Skriv <span class=\"y\">GRÄNS</span> till mig i DM"
+    }
+  ]
+}
