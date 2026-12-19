@@ -1,4 +1,5 @@
 <title>Inläggsverkstaden</title>
+<meta name="claude:search" content="En arbetsyta för inläggsförslag till Instagram, Threads och Facebook. Varje förslag visas som bilder i en rad som går att redigera direkt, med flikar per kanal och textfält för bildtext och trådar. Liknar en enkel innehållskalender eller ett redaktionsbord för sociala medier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
 <style>
@@ -250,7 +251,7 @@ textarea.tall { min-height: 260px; }
     const slides = doc.slides, n = slides.length;
     slides.forEach((s, k) => {
       const card = document.createElement('div'); card.className = 'card';
-      card.innerHTML = `<div class="cardbar"><span class="n">${k + 1} / ${n} · ${({cover:'Omslag',text:'Text',exercise:'Övning',cta:'Avslut',quote:'Citat'})[s.layout] || s.layout}</span>
+      card.innerHTML = `<div class="cardbar"><span class="n">${k + 1} / ${n} · ${({cover:'Omslag',text:'Text',exercise:'Övning',cta:'Avslut',quote:'Citat',podd:'Nytt avsnitt',poddcitat:'Poddcitat'})[s.layout] || s.layout}</span>
         <button class="ctl" data-act="left" aria-label="Flytta vänster" ${k === 0 ? 'disabled' : ''}>←</button>
         <button class="ctl" data-act="right" aria-label="Flytta höger" ${k === n - 1 ? 'disabled' : ''}>→</button>
         <button class="ctl" data-act="del" aria-label="Ta bort bild" ${n === 1 ? 'disabled' : ''}>✕</button></div>

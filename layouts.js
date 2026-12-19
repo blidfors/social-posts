@@ -6,7 +6,13 @@
     frame: '#d8c9dc', green: '#1e8470', yellow: '#e08a1e', gold: '#d9ae5a', quoteMark: '#e4c079', quoteEm: '#f7b84e',
   };
 
+  // Bas för bilder och Arial Black: build.mjs sätter window.LEK_BASE till repots rot (file-URL),
+  // förhandsvisningen använder artifactens egna filer (tom bas).
+  const B = (typeof window !== 'undefined' && window.LEK_BASE) || '';
+  const IMG = { texture: B + 'bilder/texture-purple.jpg', cover: B + 'bilder/podcast-cover.jpg' };
+
   const css = `
+@font-face{font-family:'LEK Display';src:url(${B}fonts/arial_black.ttf) format('truetype')}
 .lek .root{width:1080px;height:1350px;box-sizing:border-box;background:${C.sand};font-family:'Lora',Georgia,serif;color:${C.ink};display:flex;flex-direction:column;overflow:hidden;text-align:left}
 .lek .grotesk{font-family:'Familjen Grotesk',system-ui,sans-serif}
 .lek .kicker{font-family:'Familjen Grotesk',system-ui,sans-serif;font-size:30px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${C.plum}}
@@ -18,6 +24,15 @@
 .lek .g{color:${C.green}} .lek .y{color:${C.yellow}}
 .lek .body p+p{margin-top:.7em}
 .lek .q em{color:${C.quoteEm}} .lek .q strong{color:${C.sand}}
+.lek .pd{position:relative;background:#3e3559;color:${C.sand}}
+.lek .pd::before{content:"";position:absolute;inset:0;background:url(${IMG.texture}) center/cover;opacity:.55}
+.lek .pd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(50,42,69,.15) 0%,rgba(50,42,69,.85) 100%)}
+.lek .pd>*{position:relative;z-index:1}
+.lek .pd h1,.lek .pd p{color:inherit}
+.lek .disp{font-family:'LEK Display','Arial Black','Archivo Black',sans-serif;font-weight:400;letter-spacing:.005em}
+.lek .pd .kicker{color:${C.quoteMark}}
+.lek .pd .nr{color:${C.quoteMark}}
+.lek .pd em{color:${C.quoteEm}}
 `;
 
   // data-field = redigerbart fält (sökväg i sliden), data-fit = bas-px för text som får krympa, data-box = ytan som inte får svämma över.
@@ -83,6 +98,38 @@
     ${s.attribution === '' ? '' : `<div class="grotesk" ${f('attribution')} style="font-size:32px;font-weight:600;color:${C.frame}">${s.attribution ?? 'Niklas Blidfors'}</div>`}
   </div>
   ${n > 1 ? `<div style="width:100%">${foot(i, n, '0')}</div>` : `<div class="grotesk" style="font-size:28px;font-weight:700;color:${C.plum}">Livet enligt kroppen</div>`}
+</div>`,
+
+    // Poddinlägg (designsystemet, komponenten Podden). Avsnittsnamnet står alltid helt, med nummer.
+    podd: (s, i, n) => `
+<div class="root pd" data-box style="padding:104px 88px 88px">
+  <div class="kicker" ${f('kicker')}>${s.kicker ?? 'Nytt avsnitt'}</div>
+  <h1 class="disp" data-fit="116" style="margin-top:40px;line-height:1.04;font-weight:400;color:${C.sand}"><span class="nr"><span ${f('number')}>${s.number}</span>.</span> <span ${f('title')}>${s.title}</span></h1>
+  ${s.subtitle ? `<p ${f('subtitle')} data-fit="50" style="margin-top:36px;line-height:1.3;font-style:italic;color:#ece2ee;max-width:860px">${s.subtitle}</p>` : ''}
+  <div style="flex:1"></div>
+  <div style="display:flex;align-items:flex-end;gap:48px">
+    <img src="${IMG.cover}" alt="" style="width:340px;height:340px;border-radius:28px;box-shadow:0 24px 60px rgba(20,14,32,.45);flex:none">
+    <div class="grotesk" style="padding-bottom:8px;display:flex;flex-direction:column;gap:14px">
+      <div ${f('action')} style="font-size:38px;font-weight:700;line-height:1.2">${s.action ?? 'Lyssna där du hittar poddar'}</div>
+      <div ${f('link')} style="font-size:30px;font-weight:600;color:${C.quoteMark}">${s.link ?? 'Länk i bio'}</div>
+    </div>
+  </div>
+</div>`,
+
+    poddcitat: (s, i, n) => `
+<div class="root pd" style="padding:104px 88px 88px">
+  <div class="kicker" ${f('kicker')}>${s.kicker ?? 'Ur podden'}</div>
+  <div data-box style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:28px;overflow:hidden">
+    <div style="font-size:240px;line-height:.7;height:120px;font-weight:700;color:${C.quoteMark};flex:none" aria-hidden="true">“</div>
+    <p class="q" ${f('text')} data-fit="80" style="line-height:1.22;font-weight:600;text-wrap:balance">${s.text}</p>
+  </div>
+  <div class="grotesk" style="display:flex;align-items:center;gap:32px;padding-top:32px;border-top:3px solid rgba(216,201,220,.35)">
+    <img src="${IMG.cover}" alt="" style="width:128px;height:128px;border-radius:18px;flex:none">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:34px;font-weight:700"><span ${f('number')}>${s.number}</span>. <span ${f('title')}>${s.title}</span></div>
+      ${s.subtitle ? `<div ${f('subtitle')} style="font-size:30px;font-weight:600;color:${C.frame}">${s.subtitle}</div>` : ''}
+    </div>
+  </div>
 </div>`,
   };
 

@@ -6,9 +6,10 @@ Repot är publikt. Lägg aldrig in hemligheter, tokens eller Buffer-uppgifter h�
 
 ## Filer
 
-- `layouts.js`: mallens fem layouter (`cover`, `text`, `exercise`, `cta`, `quote`), färger och textanpassning. Används av både `build.mjs` och förhandsvisningen.
+- `layouts.js`: mallens layouter (`cover`, `text`, `exercise`, `cta`, `quote`, och för podden `podd` och `poddcitat`), färger och textanpassning. Används av både `build.mjs` och förhandsvisningen.
 - `build.mjs`: `node build.mjs instagram/<mapp>/post.json` renderar `slide-N.png` (1080×1350) och `facebook.png` (första bilden utan sidnummer) bredvid post.json med Playwright och lokala typsnitt (@fontsource). Skriver ut en rapport med skala, varningar och alt-texter. Sökvägar räknas från repots rot.
 - `forhandsvisning/index.html`: Inläggsverkstaden, en artifact där Niklas ändrar förslag: https://claude.ai/artifact/RCdJDYJhtTqsLqmUpwPkLS. Förslagen ligger i dess databas (`posts/<mapp>`).
+- `bilder/` och `fonts/`: poddomslaget, akvarelltexturen och Arial Black till poddlayouterna. Publiceras med samma sökvägar i Inläggsverkstaden.
 - `mall/`: kopior av originalmallarna från canvasen https://claude.ai/artifact/AMUEQzpcQ9ugWMkRgGtsGr. Bara referens.
 - `instagram/<YYYY-MM-DD>-<slug>/`: färdiga inlägg. Buffer hämtar bilderna via raw.githubusercontent.com.
 

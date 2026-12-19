@@ -48,6 +48,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
 const tmp = path.join(outDir, '_render.html');
 fs.writeFileSync(tmp, `<!doctype html><html lang="sv"><head><meta charset="utf-8"><style>${faces}\nbody{margin:0}</style>
+<script>window.LEK_BASE = ${JSON.stringify(pathToFileURL(here).href + '/')};</script>
 <script src="${pathToFileURL(path.join(here, 'layouts.js')).href}"></script></head><body><div id="s"></div></body></html>`);
 await page.goto(pathToFileURL(tmp).href);
 await page.evaluate(() => { const st = document.createElement('style'); st.textContent = LEK.css; document.head.append(st); });
@@ -58,6 +59,10 @@ for (const [k, s] of spec.slides.entries()) {
     const el = document.getElementById('s');
     el.innerHTML = LEK.html(s, i, n);
     await document.fonts.ready;
+    // Vänta in bilder (poddomslag och bakgrundstextur) innan skärmdumpen.
+    const urls = [...el.querySelectorAll('img')].map(i => i.src);
+    el.querySelectorAll('*').forEach(e => { const m = getComputedStyle(e, '::before').backgroundImage.match(/url\("?(.*?)"?\)/); if (m) urls.push(m[1]); });
+    await Promise.all(urls.map(u => { const im = new Image(); im.src = u; return im.decode().catch(() => {}); }));
     const fit = LEK.fit(el);
     return { ...fit, alt: LEK.plain(el) };
   }, [s, k + 1, n]);
@@ -69,6 +74,7 @@ await page.evaluate(async (s) => {
   const el = document.getElementById('s');
   el.innerHTML = LEK.html(s, 1, 1);
   await document.fonts.ready;
+  await Promise.all([...el.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
   LEK.fit(el);
 }, spec.slides[0]);
 await page.screenshot({ path: path.join(outDir, 'facebook.png'), clip: { x: 0, y: 0, width: 1080, height: 1350 } });
